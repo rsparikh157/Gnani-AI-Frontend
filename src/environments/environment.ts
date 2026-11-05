@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  apiBaseUrl: 'http://localhost:8000',
+  apiBaseUrl: 'https://pata-batao-api.vercel.app',
   // Browser key: restrict by HTTP referrer and Maps JavaScript API.
   googleMapsBrowserKey: 'AIzaSyBGrYWhjKhDNJlSF6ajaVDWJCGrzfxUt3k'
 };
