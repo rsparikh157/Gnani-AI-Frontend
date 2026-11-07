@@ -64,7 +64,7 @@ export class AppComponent {
       const d = interpreted.destination;
       const searchQuery = [d.name, d.category, d.landmark, d.city].filter(Boolean).join(' ');
       if (!searchQuery.trim()) throw new Error(interpreted.clarification_question || 'I could not identify a destination. Please add a place name or landmark.');
-      const result = await firstValueFrom(this.api.searchPlaces(searchQuery, this.currentPosition() || undefined));
+      const result = await firstValueFrom(this.api.searchPlaces(searchQuery, this.currentPosition() || undefined, interpreted.language));
       this.places.set(result.places);
       if (!result.places.length) throw new Error('No matching places found. Try adding a city or nearby landmark.');
       this.status.set(`Found ${result.places.length} possible destination(s). Select the correct one.`);
