@@ -11,11 +11,27 @@ export class ApiService {
   interpret(text: string, language?: string): Observable<InterpretResult> {
     return this.http.post<InterpretResult>(`${this.base}/api/locations/interpret`, { text, language });
   }
-  searchPlaces(query: string, position?: {lat:number; lng:number}): Observable<{places: PlaceResult[]}> {
-    let params = new HttpParams().set('q', query);
-    if (position) params = params.set('lat', position.lat).set('lng', position.lng);
-    return this.http.get<{places: PlaceResult[]}>(`${this.base}/api/locations/search`, { params });
+ searchPlaces(
+  query: string,
+  position?: { lat: number; lng: number },
+  language: string = 'en'
+): Observable<{ places: PlaceResult[] }> {
+
+  let params = new HttpParams()
+    .set('q', query)
+    .set('language', language);
+
+  if (position) {
+    params = params
+      .set('lat', position.lat)
+      .set('lng', position.lng);
   }
+
+  return this.http.get<{ places: PlaceResult[] }>(
+    `${this.base}/api/locations/search`,
+    { params }
+  );
+}
   getRoute(origin: {lat:number; lng:number}, destination: {lat:number; lng:number}): Observable<RouteResult> {
     return this.http.post<RouteResult>(`${this.base}/api/routes`, { origin, destination, travel_mode: 'DRIVE' });
   }
